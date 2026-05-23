@@ -1,19 +1,20 @@
 ---
 name: codex-dev-norms
-description: Use when creating, reviewing, or applying development norms for Codex-based coding work, including repository conventions, collaboration rules, implementation boundaries, testing expectations, and final response standards.
+description: Use when the user asks to create, update, review, or explicitly apply Codex development norms, repository rules, implementation boundaries, testing expectations, code review standards, or final response guidelines.
 ---
 
 # Codex Dev Norms
 
-Use this skill when the task is about defining, reviewing, or enforcing development norms for Codex-based coding work.
+Use this skill when the task is explicitly about defining, maintaining, auditing, or applying Codex development norms.
 
 ## When to use
 
-- Creating a repository-specific Codex engineering guideline
-- Reviewing whether an agent's behavior matches team norms
-- Drafting instructions for implementation scope, testing, and communication
-- Converting informal team habits into reusable skill guidance
-- Applying repository rules during implementation or code review
+- The user asks to create or update a Codex skill, repository rule, or development guideline.
+- The user asks whether an implementation, review, or final response follows the repository norms.
+- The user explicitly asks to apply these norms during implementation or code review.
+- The task is to define boundaries for code changes, APIs, tests, comments, frontend/backend work, git safety, or response style.
+- The task is to convert informal team habits into reusable Codex guidance.
+- For coding tasks, use only the reference files relevant to the task instead of applying every rule broadly.
 
 ## Workflow
 
