@@ -6,7 +6,7 @@
 
 ## 整体结构
 
-当前这套规则主要分成 14 份，分别覆盖：
+当前这套规则主要分成 20 份，分别覆盖：
 
 - 改动边界
 - API 集成
@@ -16,6 +16,12 @@
 - 前端实现
 - 前端全局约束
 - 命名与文件组织
+- 类型收敛
+- 状态管理边界
+- 副作用与订阅
+- UI 样式与 Variant 收敛
+- 常量与魔法值
+- 工程配置收敛
 - 依赖管理
 - 错误处理与日志
 - Git 与工作区安全
@@ -129,7 +135,88 @@
 
 这份规则主要解决“命名混乱”和“文件组织漂移”的问题。
 
-## 8. `references/dependency-management.md`
+## 8. `references/type-convergence.md`
+
+这一份规则的核心是：**类型应该表达真实业务差异，而不是同一结构换多个名字**。
+
+它主要约束的是：
+
+- 不要在多个模块里重复定义同一个业务实体类型
+- 不要维护语义完全一致的 interface、type、union、enum 或 const map
+- 当运行时常量和类型值域需要一致时，优先从运行时常量推导类型
+- 只有生命周期、校验、持久化、传输结构、表单结构等确实不同时，才保留独立类型
+
+这份规则主要防止类型定义漂移和重复维护。
+
+## 9. `references/state-management-boundary.md`
+
+这一份规则的核心是：**状态应该放在能正确支撑它的最小边界里**。
+
+它主要约束的是：
+
+- 组件状态、composable 状态、store 状态、URL query 状态、server state 要有清晰分工
+- 不要在本地状态、store、URL query 中重复维护同一份状态
+- 不要把可派生状态冗余存储
+- 不要把临时 UI 状态提升到全局 store
+- 多处重复分页、筛选、排序、异步状态、缓存刷新逻辑时，可以考虑收敛
+
+这份规则主要解决状态重复和状态所有权不清的问题。
+
+## 10. `references/side-effects-and-subscriptions.md`
+
+这一份规则的核心是：**副作用要有明确创建点、所有权和清理边界**。
+
+它主要约束的是：
+
+- 事件监听、订阅、定时器、watcher 等副作用要容易追踪
+- setup 和 cleanup 尽量靠近
+- 订阅和定时器必须有清晰清理逻辑
+- 不要让同一副作用被 watch、event、store subscription 多路重复触发
+- 多处重复 keyboard、resize、scroll、visibility 等逻辑时，可以考虑收敛
+
+这份规则主要防止副作用泄漏和生命周期混乱。
+
+## 11. `references/ui-style-convergence.md`
+
+这一份规则的核心是：**重复 UI 样式只有在表达同一视觉语义时才应该收敛**。
+
+它主要约束的是：
+
+- 多处重复 button、input、card、badge 等基础样式时，可以考虑基础组件或 variant 配置
+- 多处重复 size、variant、color、disabled、error、success 规则时，可以考虑收敛
+- 重复的大段 class、暗黑模式逻辑、响应式布局片段可以考虑沉淀
+- 不要为了单次样式抽成全局抽象
+- 不要在无关任务里重写 UI 结构或引入 variant 系统
+
+这份规则主要防止 UI 样式重复和过早设计系统化。
+
+## 12. `references/constants-and-magic-values.md`
+
+这一份规则的核心是：**重要重复值应该有一个清晰来源**。
+
+它主要约束的是：
+
+- 业务状态、事件名、缓存 key、storage key、路由、API path、正则、默认值等重复出现时要考虑集中管理
+- 小范围、一次性、纯展示、局部实现细节的字面量可以保留
+- 不要把所有字面量都过度抽成全局常量
+- 运行时值和类型值域必须一致时，尽量避免手写维护两份
+
+这份规则主要解决魔法值散落和常量重复维护的问题。
+
+## 13. `references/engineering-config-convergence.md`
+
+这一份规则的核心是：**多包或多模块中本应一致的工程配置应避免复制漂移**。
+
+它主要约束的是：
+
+- tsconfig、lint、test、build、formatter、scripts、依赖版本、环境变量 schema 等配置重复时，可以考虑收敛
+- 不要在无关任务里改构建或测试行为
+- 不要在确认对齐需求前就强行抽 shared config
+- 不要把确实有包级差异的配置硬塞进共享 preset
+
+这份规则主要适合 monorepo 或多 package 工程配置治理。
+
+## 14. `references/dependency-management.md`
 
 这一份规则的核心是：**新增依赖要谨慎，因为依赖会带来长期维护成本**。
 
@@ -143,7 +230,7 @@
 
 这份规则主要用来防止依赖膨胀和维护成本上升。
 
-## 9. `references/error-handling-and-logging.md`
+## 15. `references/error-handling-and-logging.md`
 
 这一份规则的核心是：**错误要在正确边界被处理，日志要有诊断价值**。
 
@@ -159,7 +246,7 @@
 
 这份规则主要解决“错误处理含糊”和“日志噪音过多”的问题。
 
-## 10. `references/git-workspace-safety.md`
+## 16. `references/git-workspace-safety.md`
 
 这一份规则的核心是：**默认保护用户已有工作，谨慎处理脏工作区**。
 
@@ -174,7 +261,7 @@
 
 这份规则主要是为了降低误伤用户工作区的风险。
 
-## 11. `references/code-review.md`
+## 17. `references/code-review.md`
 
 这一份规则的核心是：**Code Review 要聚焦真实风险，而不是风格偏好**。
 
@@ -188,7 +275,7 @@
 
 这份规则主要帮助 review 输出更专业、更稳定。
 
-## 12. `references/final-response.md`
+## 18. `references/final-response.md`
 
 这一份规则的核心是：**最终回复要让用户快速知道改了什么、验证了什么、还有什么不确定**。
 
@@ -203,7 +290,7 @@
 
 这份规则主要约束交付时的用户沟通质量。
 
-## 13. `references/convergence-and-abstraction.md`
+## 19. `references/convergence-and-abstraction.md`
 
 这一份规则的核心是：**抽象和收敛必须带来真实收益，而不是为了减少重复而减少重复**。
 
@@ -219,7 +306,7 @@
 
 这份规则不适合在普通小改动里频繁加载，它更适合真正的重构、重复代码治理和抽象设计讨论。
 
-## 14. `references/backend-business-logic.md`
+## 20. `references/backend-business-logic.md`
 
 这一份规则的核心是：**后端和业务逻辑要放在正确边界里，状态变化要清晰可追踪**。
 
@@ -234,7 +321,7 @@
 
 这份规则主要是给后端和业务逻辑改动提供边界感。
 
-## 怎么理解这 14 份规则之间的关系
+## 怎么理解这 20 份规则之间的关系
 
 可以把它们理解成三层：
 
@@ -254,6 +341,12 @@
 - `frontend-implementation.md`
 - `global-frontend.md`
 - `naming-and-files.md`
+- `type-convergence.md`
+- `state-management-boundary.md`
+- `side-effects-and-subscriptions.md`
+- `ui-style-convergence.md`
+- `constants-and-magic-values.md`
+- `engineering-config-convergence.md`
 - `dependency-management.md`
 - `error-handling-and-logging.md`
 - `code-review.md`
@@ -279,11 +372,17 @@
 6. 如果任务涉及注释或文档，再看 `docs-and-comments.md`
 7. 如果任务是前端改动，再看 `frontend-implementation.md` 和 `global-frontend.md`
 8. 如果任务涉及命名、导出或文件组织，再看 `naming-and-files.md`
-9. 如果任务涉及加包或换库，再看 `dependency-management.md`
-10. 如果任务涉及错误处理或日志，再看 `error-handling-and-logging.md`
-11. 如果任务是 code review，再看 `code-review.md`
-12. 如果任务要准备最终回复，再看 `final-response.md`
-13. 如果任务明确是重构或抽象治理，再看 `convergence-and-abstraction.md`
+9. 如果任务涉及类型重复或运行时值与类型漂移，再看 `type-convergence.md`
+10. 如果任务涉及状态所有权或重复异步状态逻辑，再看 `state-management-boundary.md`
+11. 如果任务涉及事件、订阅、定时器或生命周期副作用，再看 `side-effects-and-subscriptions.md`
+12. 如果任务涉及重复 UI 样式或 variant，再看 `ui-style-convergence.md`
+13. 如果任务涉及魔法值、缓存 key、storage key、路由或默认值，再看 `constants-and-magic-values.md`
+14. 如果任务涉及多包配置、脚本、构建、测试或依赖版本策略，再看 `engineering-config-convergence.md`
+15. 如果任务涉及加包或换库，再看 `dependency-management.md`
+16. 如果任务涉及错误处理或日志，再看 `error-handling-and-logging.md`
+17. 如果任务是 code review，再看 `code-review.md`
+18. 如果任务要准备最终回复，再看 `final-response.md`
+19. 如果任务明确是重构或抽象治理，再看 `convergence-and-abstraction.md`
 
 ## 最后说明
 

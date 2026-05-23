@@ -24,6 +24,12 @@ pnpx skills add ffgenius/codex-dev-norms -g
 - frontend implementation
 - global frontend rules
 - naming and file organization
+- type convergence
+- state management boundaries
+- side effects and subscriptions
+- UI style and variant convergence
+- constants and magic values
+- engineering config convergence
 - dependency management
 - error handling and logging
 - git and workspace safety

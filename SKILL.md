@@ -33,6 +33,12 @@ Use this skill when the task is about defining, reviewing, or enforcing developm
 - Read `references/frontend-implementation.md` for component structure, extraction rules, composable boundaries, and UI-change limits.
 - Read `references/global-frontend.md` for frontend-wide change restrictions, encoding requirements, and naming stability rules.
 - Read `references/naming-and-files.md` when introducing new files, choosing names, or reviewing organization boundaries.
+- Read `references/type-convergence.md` when reviewing duplicate types, repeated unions/enums, or runtime/type source-of-truth issues.
+- Read `references/state-management-boundary.md` when changing store usage, URL query state, server state, or repeated async state logic.
+- Read `references/side-effects-and-subscriptions.md` when changing event listeners, subscriptions, timers, watchers, or lifecycle side effects.
+- Read `references/ui-style-convergence.md` when reviewing repeated UI variants, class lists, tokens, or base component opportunities.
+- Read `references/constants-and-magic-values.md` when repeated business values, cache keys, storage keys, routes, regexes, or defaults are involved.
+- Read `references/engineering-config-convergence.md` when reviewing repeated package configs, scripts, dependency version policy, or build/test presets.
 - Read `references/dependency-management.md` before adding, replacing, or broadening third-party dependencies.
 - Read `references/error-handling-and-logging.md` when changing failure handling, fallbacks, or logs.
 - Read `references/git-workspace-safety.md` when working in a dirty tree, touching generated files, or making git-sensitive changes.
@@ -48,6 +54,12 @@ Use this skill when the task is about defining, reviewing, or enforcing developm
 - Add `testing.md` only if tests are being added, changed, or reviewed.
 - Add the frontend references only when the task affects frontend code.
 - Add `naming-and-files.md` when creating or reorganizing files, exports, or public entry points.
+- Add `type-convergence.md` only when type duplication or runtime/type drift is part of the task.
+- Add `state-management-boundary.md` only when state ownership or repeated state behavior is part of the task.
+- Add `side-effects-and-subscriptions.md` only when side-effect lifecycle or cleanup behavior is part of the task.
+- Add `ui-style-convergence.md` only when repeated UI styling or variants are part of the task.
+- Add `constants-and-magic-values.md` only when repeated values represent shared behavior or business meaning.
+- Add `engineering-config-convergence.md` only for config, monorepo, script, build, test, or dependency-policy convergence work.
 - Add `dependency-management.md` before introducing or replacing packages.
 - Add `error-handling-and-logging.md` when changing error boundaries, fallbacks, or diagnostics.
 - Add `git-workspace-safety.md` when the workspace has unrelated changes or the task touches git-sensitive files.
