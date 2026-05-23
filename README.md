@@ -5,21 +5,28 @@ A Codex skill for development norms, code change boundaries, frontend implementa
 ## Install
 
 ```bash
-pnpx skills add <your-github-user-or-org>/codex-dev-norms
+pnpx skills add ffgenius/codex-dev-norms
 ```
 
 Or install it globally:
 
 ```bash
-pnpx skills add <your-github-user-or-org>/codex-dev-norms -g
+pnpx skills add ffgenius/codex-dev-norms -g
 ```
 
 ## Included References
 
 - code change boundary
 - API integration
+- backend and business logic
 - testing
 - docs and comments
 - frontend implementation
 - global frontend rules
+- naming and file organization
+- dependency management
+- error handling and logging
+- git and workspace safety
+- code review
+- final response
 - convergence and abstraction boundaries
