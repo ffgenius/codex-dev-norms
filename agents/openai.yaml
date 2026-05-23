@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex Dev Norms"
+  short_description: "Codex development norms and review rules"
+  default_prompt: "Use $codex-dev-norms to draft or refine Codex development guidelines for this repository."
+
+policy:
+  allow_implicit_invocation: true

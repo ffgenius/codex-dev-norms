@@ -1,0 +1,66 @@
+# Code Change Boundary Rules
+
+## Highest Priority
+
+The minimal change principle has the highest priority.
+
+Only modifications directly required by the task are allowed.
+
+Any optimization, refactoring, formatting, renaming, or abstraction must not violate this principle.
+
+## Scope Control
+
+Do NOT expand the scope for reasons such as:
+- cleaner
+- more generic
+- more elegant
+- better architecture
+- future proof
+- consistency
+- best practice
+- reducing possible future duplication
+
+Do NOT modify unrelated code, including:
+- style
+- structure
+- naming
+- import order
+- comments
+- formatting
+- nearby code that merely looks imperfect
+
+## Before Editing
+
+Before modifying code:
+1. Identify the exact requested behavior or bug.
+2. Locate the smallest relevant code area.
+3. Read the surrounding context.
+4. Check existing conventions.
+5. Check relevant types/interfaces.
+6. Check actual API definitions when fields are involved.
+7. Make only the required change.
+
+## Refactor Restrictions
+
+Do NOT refactor unless:
+- the user explicitly asks for refactoring, or
+- the current task cannot be completed safely without a small local refactor.
+
+Even when refactoring is necessary:
+- keep it local
+- avoid changing public behavior
+- avoid changing public names
+- avoid changing unrelated call sites
+- explain why it was necessary
+
+## Forbidden AI Coding Behavior
+
+Do NOT:
+- make broad architectural changes during a bug fix
+- extract helpers only because code looks reusable
+- introduce a hook/composable for a simple pure function
+- create service/manager/helper layers without real responsibility
+- add compatibility fallback logic without explicit requirement
+- guess field names
+- add TODOs instead of completing the requested change
+- silently change behavior while claiming it is cleanup
