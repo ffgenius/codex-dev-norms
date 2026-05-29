@@ -1,6 +1,6 @@
 ---
 name: codex-dev-norms
-description: Use when the user asks to create, update, review, or explicitly apply Codex development norms, repository rules, implementation boundaries, testing expectations, code review standards, or final response guidelines.
+description: Use when the user asks to modify code, implement features, fix bugs, refactor code, review changes, analyze repositories, create implementation plans, apply repository conventions, enforce development standards, validate testing requirements, or produce code-related final responses.
 ---
 
 # Codex Dev Norms
