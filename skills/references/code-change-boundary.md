@@ -53,6 +53,18 @@ Even when refactoring is necessary:
 - avoid changing unrelated call sites
 - explain why it was necessary
 
+## Intermediate Attempts Must Not Enter Final Artifacts
+
+Do NOT retain exploratory implementations, failed approaches, reverted changes, or unrelated cleanup in the final code, comments, commit messages, or pull request descriptions.
+
+Before submitting, clean up intermediate artifacts so the final diff contains only changes required to complete the current task.
+
+In pull request descriptions and final responses, describe only:
+- the behavior implemented in the final version
+- design reasons that remain valid and necessary in the current code
+- verification results that were actually completed
+
+Do NOT describe approaches that were not merged, states that were reverted, or changes that are absent from the final diff. Keep comments only when they explain a current, necessary reason that is not obvious from the code.
 ## Forbidden AI Coding Behavior
 
 Do NOT:
