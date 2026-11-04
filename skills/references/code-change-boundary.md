@@ -40,6 +40,12 @@ Before modifying code:
 6. Check actual API definitions when fields are involved.
 7. Make only the required change.
 
+## Defensive Code
+
+- Add guards or concurrency handling for a concrete failure mode supported by the contract, observed behavior, or meaningful impact.
+- For unlikely, unverified cases, explain the trigger, likelihood, impact, and proposed change to the user; get confirmation before expanding the implementation.
+- Do not add code solely because it is theoretically safer. Required security, data-integrity, and contract checks still apply.
+
 ## Refactor Restrictions
 
 Do NOT refactor unless:

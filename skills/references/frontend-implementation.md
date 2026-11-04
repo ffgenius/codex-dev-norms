@@ -6,13 +6,14 @@
 - Do NOT introduce additional complexity in the name of optimization.
 - Avoid over-engineering, especially in simple components.
 - Keep components small and focused.
+- Keep a clear, single-responsibility flow in one function when splitting it would only add indirection.
 
 ## Extraction Rules
 
 Extract logic into hooks/composables/utils only when there is actual complexity or reuse pressure.
 
 Do NOT extract when:
-- the logic is only used once
+- the logic is only used once and extraction does not isolate substantial complexity or a clear responsibility
 - extraction makes the call site harder to understand
 - extraction only changes the name without adding responsibility
 - extraction is done for subjective neatness

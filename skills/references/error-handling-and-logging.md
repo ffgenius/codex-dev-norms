@@ -11,6 +11,7 @@ Failures should be visible, meaningful, and handled at the correct boundary.
 - Handle errors at the boundary where meaningful recovery is possible.
 - Preserve useful context when rethrowing or converting errors.
 - Do not blur user-facing errors and internal diagnostic errors.
+- Use `try/catch` when the catch can recover, translate the failure, or add necessary context; avoid catch blocks that only rethrow or duplicate logging.
 
 ## Logging Rules
 

@@ -27,3 +27,9 @@ Never implement based on assumptions about field names.
 - Do not introduce a new request library if the project already has a standard request path.
 - Do not duplicate response normalization in multiple places.
 - Do not add cache, retry, timeout, or cancellation behavior unless required by the task or existing pattern.
+
+## Validation Boundary
+
+- Validate external API data once when it enters the trusted part of the application.
+- After validation, rely on the established types and invariants instead of repeating the same checks in internal layers.
+- Reassess validation when data crosses a new trust boundary or an untyped operation can invalidate those invariants. Type declarations alone do not validate runtime data.
