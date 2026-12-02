@@ -29,6 +29,18 @@ Do NOT modify unrelated code, including:
 - formatting
 - nearby code that merely looks imperfect
 
+## Pre-Implementation Analysis
+
+Before starting to write or modify code, first provide a short analysis that includes:
+
+1. **Requirement analysis** — the exact behavior or problem the change addresses, the expected outcome, and how it will be verified.
+2. **Affected files** — the files that will be changed, and whether each is an add, edit, or delete.
+3. **Affected functional scope** — which features, modules, routes, APIs, or user flows are impacted, plus what is explicitly out of scope.
+
+Keep this analysis proportional to the task size. For small changes, a few short bullets are enough.
+
+When the analysis shows unclear requirements, broad impact, shared/public code changes, or breaking-change risk, confirm with the user before implementing.
+
 ## Before Editing
 
 Before modifying code:
